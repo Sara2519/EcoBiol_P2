@@ -880,6 +880,65 @@ details.adv .grid > div{display:flex;flex-direction:column;justify-content:flex-
 .aviso-q{margin:10px 0 0;padding:10px 14px;border-radius:8px;background:#FDF3D7;border:1px solid #F0D58E;color:#6F5310;font-size:15px;line-height:1.4;}
 @media (max-width:700px){ .origen-caudal__opciones{grid-template-columns:1fr;} }
 
+/* Paso 2 — Cultivos de la granja (PUPO) */
+.cultivos-pupo{max-width:1160px;margin:clamp(24px,3vw,40px) auto 0;}
+.cultivos-pupo__titulo{font-family:var(--f-texto);font-size:clamp(17px,1.5vw,21px);font-weight:700;color:var(--green);margin:0 0 4px;}
+.cultivos-pupo__ayuda{margin:0 0 12px;font-size:clamp(15px,1.3vw,17px);color:var(--text-muted);}
+.tabla-cultivos{
+  max-width:760px;padding:6px;border-radius:6px;
+  background:#F4F6F1;border:3px solid #EEF0EA;
+}
+.tabla-cultivos__cab,.fila-cultivo{
+  display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 44px;gap:6px;align-items:center;
+}
+.tabla-cultivos__cab span{padding:4px 12px;font-size:14px;font-weight:700;color:#4D5A50;}
+.fila-cultivo{background:#fff;padding:8px;border-radius:4px;margin-top:6px;}
+.fila-cultivo__cultivo{display:flex;flex-direction:column;gap:6px;}
+.fila-cultivo select,.fila-cultivo .pupo-otro{
+  width:100%;font-family:var(--f-texto);font-size:clamp(16px,1.4vw,19px);padding:10px 12px;
+  background:#fff;color:var(--text);border:1px solid #D9DCD6;border-radius:8px;
+}
+.fila-cultivo .campo-unidad input[type=number]{font-size:clamp(16px,1.4vw,19px);padding:10px 12px;}
+.pupo-otro-campos{display:flex;flex-direction:column;gap:6px;}
+.pupo-otro-campos .campo-unidad span{font-size:14px;padding:0 12px;white-space:nowrap;}
+.pupo-n{font-size:13.5px;color:var(--text-muted);padding-left:4px;}
+.fila-cultivo select:focus,.fila-cultivo .pupo-otro:focus,.fila-cultivo .campo-unidad input:focus{outline:2px solid var(--verde-claro);outline-offset:1px;}
+.btn-quitar-cultivo{
+  width:40px;height:40px;border:none;border-radius:50%;cursor:pointer;
+  background:#F1F2EF;color:#6B706A;font-size:22px;line-height:1;
+}
+.btn-quitar-cultivo:hover{background:#F6E3DA;color:#8C4E30;}
+.btn-quitar-cultivo:focus-visible{outline:3px solid var(--verde-claro);outline-offset:2px;}
+.cultivos-pupo__pie{max-width:760px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:12px;}
+.btn-agregar-cultivo{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:8px 20px 8px 8px;border-radius:999px;cursor:pointer;
+  background:var(--surface);border:2px solid var(--green-light);color:var(--green);
+  font-family:var(--f-texto);font-size:clamp(16px,1.4vw,18px);font-weight:700;
+  transition:background .15s, border-color .15s;
+}
+.btn-agregar-cultivo__mas{
+  width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--verde-oscuro),var(--verde-claro));color:#fff;font-size:24px;line-height:1;
+}
+.btn-agregar-cultivo:hover{background:var(--green-light);border-color:var(--verde-claro);}
+.btn-agregar-cultivo:focus-visible{outline:3px solid var(--verde-claro);outline-offset:3px;}
+.total-cultivos{margin:0;font-size:clamp(16px,1.4vw,19px);}
+.total-cultivos b{color:var(--green);font-size:1.1em;}
+.cultivos-pupo .veredicto.advertencia-cultivo{max-width:760px;}
+
+/* Paso 2 — Subtítulo "Población porcina" */
+.subpaso{max-width:1160px;margin:clamp(40px,5vw,64px) auto 0;}
+.subpaso__titulo{font-family:var(--f-titulo);font-size:clamp(24px,2.6vw,38px);line-height:1.15;font-weight:700;margin:0 0 8px;color:var(--text);}
+.subpaso__texto{font-size:clamp(16px,1.6vw,22px);line-height:1.25;margin:0;max-width:40em;}
+
+@media (max-width:600px){
+  .tabla-cultivos__cab{display:none;}
+  .fila-cultivo{grid-template-columns:minmax(0,1fr) 40px;}
+  .fila-cultivo .campo-unidad{grid-column:1;}
+  .btn-quitar-cultivo{grid-column:2;grid-row:1 / span 2;}
+}
+
 /* Paso 7 — Advertencia al elegir "Otro cultivo" */
 .veredicto.advertencia-cultivo{margin:16px 0 0;max-width:1000px;}
 .tag-res tspan.l2{font-weight:400;fill:#20241F;}

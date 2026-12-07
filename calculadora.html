@@ -7,14 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=16">
+<link rel="stylesheet" href="estilos.css?v=18">
 </head>
 <body class="pagina-calc">
 
 <header class="top">
   <div class="inner">
-    <h1>Dimensionamiento del sistema de tratamiento de porcinaza</h1>
-    <p>Ingresa los datos de tu granja para calcular el tamaño de cada unidad del sistema. Los valores técnicos ya vienen con los parámetros recomendados — puedes ajustarlos en "opciones avanzadas" si conoces las condiciones reales de tu finca.</p>
+    <h1>Información general de tu granja</h1>
+    <p>Ingresa los datos de tu granja para dimensionar las unidades de tratamiento para estabilización de la porcinaza y el plan de uso de la porcinaza (PUPO).</p>
   </div>
 </header>
 
@@ -40,7 +40,7 @@
     <!-- Línea de pasos -->
     <ol class="stepper">
       <li><button type="button" class="flow-dot general" data-step="sec-escenario" onclick="goToStep('sec-escenario')"><span class="num">1</span><span class="lbl">Escenario</span></button></li>
-      <li><button type="button" class="flow-dot general" data-step="sec-poblacion" onclick="goToStep('sec-poblacion')"><span class="num">2</span><span class="lbl">Población</span></button></li>
+      <li><button type="button" class="flow-dot general" data-step="sec-poblacion" onclick="goToStep('sec-poblacion')"><span class="num">2</span><span class="lbl">Datos de la granja</span></button></li>
       <li><button type="button" class="flow-dot general" data-step="sec-caudal" onclick="goToStep('sec-caudal')"><span class="num">3</span><span class="lbl">Caudal</span></button></li>
       <li><button type="button" class="flow-dot liquida" data-step="sec-recepcion" onclick="goToStep('sec-recepcion')"><span class="num">4</span><span class="lbl">Tanque de recepción</span></button></li>
       <li><button type="button" class="flow-dot liquida" data-step="sec-biodigestor" onclick="goToStep('sec-biodigestor')"><span class="num">5</span><span class="lbl">Biodigestor</span></button></li>
@@ -129,8 +129,8 @@
     <div class="paso-encabezado">
       <span class="paso-badge">Paso 2</span>
       <div>
-        <h2>Población porcina</h2>
-        <p class="sub">Ingresa el número de animales por grupo. Con esta información se calcula el número de cerdos equivalentes (CE), que es la unidad base para el dimensionamiento del sistema de tratamiento.</p>
+        <h2>Datos iniciales de tu granja</h2>
+        <p class="sub">Registra el nombre de tu granja, los cultivos donde se aplicaría la porcinaza y la población de animales.</p>
       </div>
     </div>
 
@@ -138,6 +138,29 @@
       <label for="nombre_granja">Nombre de la granja</label>
       <input type="text" id="nombre_granja" maxlength="60" placeholder="Ej.: Granja La Esperanza" autocomplete="off">
       <small>Este nombre aparecerá en los planos y en el resumen que puedes descargar.</small>
+    </div>
+
+    <!-- Cultivos de la granja (plan de uso de la porcinaza, PUPO) -->
+    <div class="cultivos-pupo">
+      <h3 class="cultivos-pupo__titulo">Cultivos de la granja</h3>
+      <p class="cultivos-pupo__ayuda">Selecciona el cultivo e ingresa su área en hectáreas. Si tienes más cultivos, pulsa <b>+</b> y agrega cada uno.</p>
+      <div class="tabla-cultivos">
+        <div class="tabla-cultivos__cab" aria-hidden="true"><span>Cultivo</span><span>Área</span><span></span></div>
+        <div id="listaCultivos"></div>
+      </div>
+      <div class="cultivos-pupo__pie">
+        <button type="button" class="btn-agregar-cultivo" id="btnAgregarCultivo"><span class="btn-agregar-cultivo__mas" aria-hidden="true">+</span>Agregar otro cultivo</button>
+        <p class="total-cultivos">Área total de cultivos: <b id="totalCultivos">0,00</b> ha</p>
+      </div>
+      <div class="veredicto veredicto--alerta advertencia-cultivo" id="avisoCultivoOtro" role="note" hidden>
+        <span class="veredicto__ico" aria-hidden="true">!</span>
+        <p><b>Importante:</b> la porcinaza no se puede aplicar en cultivos de alimentos para consumo humano directo, como hortalizas, frutas, tubérculos o plantas aromáticas que se consumen frescas.</p>
+      </div>
+    </div>
+
+    <div class="subpaso">
+      <h3 class="subpaso__titulo">Población porcina</h3>
+      <p class="subpaso__texto">Ingresa el número de animales por grupo. Con esta información se calcula el número de cerdos equivalentes (CE), que es la unidad base para el dimensionamiento del sistema de tratamiento.</p>
     </div>
 
     <div class="grupo-animales reproduccion">
@@ -1093,6 +1116,6 @@
 </footer>
 
 
-<script src="calculadora.js?v=16"></script>
+<script src="calculadora.js?v=18"></script>
 </body>
 </html>

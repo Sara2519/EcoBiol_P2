@@ -704,6 +704,106 @@ document.querySelectorAll('input, select').forEach(function(el){
   el.addEventListener('change', calculateAll);
 });
 
+// =========================================================
+// PUPO — Cultivos de la granja (lista con botón +)
+// =========================================================
+var listaCultivos = document.getElementById('listaCultivos');
+var contCultivos = 0;
+
+// Cultivos del plan de uso (CULTIVOS.xlsx): requerimiento de nitrógeno en kg N/ha·año
+var CULTIVOS_PUPO = [
+  {id:'kikuyo',     nombre:'Pasto kikuyo',                    N:125},
+  {id:'raigras_an', nombre:'Pasto raigrás anual (italiano)',  N:95},
+  {id:'raigras_pe', nombre:'Pasto raigrás perenne (inglés)',  N:54},
+  {id:'azul',       nombre:'Pasto azul orchoro',              N:55},
+  {id:'guinea',     nombre:'Pasto guinea cv. común',          N:79},
+  {id:'pangola',    nombre:'Pasto pangola',                   N:86},
+  {id:'para',       nombre:'Pasto pará',                      N:133},
+  {id:'treboles',   nombre:'Tréboles (blanco y rojo)',        N:85},
+  {id:'alfalfa',    nombre:'Alfalfa',                         N:285},
+  {id:'elefante',   nombre:'Pasto elefante',                  N:88},
+  {id:'boton',      nombre:'Botón de oro',                    N:212},
+  {id:'estrella',   nombre:'Pasto estrella',                  N:500}
+];
+function cultivoPupo(id){ return CULTIVOS_PUPO.filter(function(c){ return c.id === id; })[0]; }
+
+function opcionesCultivo(){
+  return CULTIVOS_PUPO.map(function(c){ return '<option value="'+c.id+'">'+c.nombre+'</option>'; }).join('')
+       + '<option value="otro">Otro cultivo</option>';
+}
+
+function agregarCultivo(){
+  contCultivos++;
+  var n = contCultivos;
+  var fila = document.createElement('div');
+  fila.className = 'fila-cultivo';
+  fila.innerHTML =
+      '<div class="fila-cultivo__cultivo">'
+    +   '<label class="sr-only" for="pupo_cultivo_'+n+'">Cultivo</label>'
+    +   '<select id="pupo_cultivo_'+n+'" class="pupo-cultivo">'+opcionesCultivo()+'</select>'
+    +   '<div class="pupo-otro-campos" hidden>'
+    +     '<input type="text" class="pupo-otro" maxlength="40" placeholder="¿Cuál cultivo?" aria-label="Nombre del otro cultivo">'
+    +     '<div class="campo-unidad"><input type="number" class="pupo-otro-n" min="0" step="1" value="0" aria-label="Requerimiento de nitrógeno del otro cultivo"><span>kg N/ha·año</span></div>'
+    +   '</div>'
+    +   '<small class="pupo-n"></small>'
+    + '</div>'
+    + '<div class="campo-unidad">'
+    +   '<label class="sr-only" for="pupo_area_'+n+'">Área del cultivo en hectáreas</label>'
+    +   '<input type="number" id="pupo_area_'+n+'" class="pupo-area" min="0" step="0.01" value="0">'
+    +   '<span>ha</span>'
+    + '</div>'
+    + '<button type="button" class="btn-quitar-cultivo" aria-label="Quitar este cultivo" title="Quitar este cultivo">×</button>';
+  listaCultivos.appendChild(fila);
+  actualizarCultivos();
+  return fila;
+}
+
+function actualizarCultivos(){
+  var filas = listaCultivos.querySelectorAll('.fila-cultivo');
+  var total = 0, hayOtro = false;
+  filas.forEach(function(f){
+    var id = f.querySelector('.pupo-cultivo').value;
+    var esOtro = id === 'otro';
+    f.querySelector('.pupo-otro-campos').hidden = !esOtro;
+    f.querySelector('.pupo-n').textContent = esOtro
+      ? 'Ingresa el nombre y el requerimiento de nitrógeno del cultivo.'
+      : 'Requerimiento de nitrógeno: '+fmt(cultivoPupo(id).N, 0)+' kg N/ha·año';
+    hayOtro = hayOtro || esOtro;
+    var a = parseFloat(f.querySelector('.pupo-area').value);
+    if(a > 0) total += a;
+    f.querySelector('.btn-quitar-cultivo').hidden = (filas.length === 1); // siempre queda al menos un cultivo
+  });
+  document.getElementById('totalCultivos').textContent = fmt(total, 2);
+  document.getElementById('avisoCultivoOtro').hidden = !hayOtro;
+}
+
+// Lista de cultivos ingresados: [{id, nombre, ha, N}] — base para el plan de uso (PUPO)
+function leerCultivos(){
+  return Array.prototype.map.call(listaCultivos.querySelectorAll('.fila-cultivo'), function(f){
+    var id = f.querySelector('.pupo-cultivo').value;
+    var ha = parseFloat(f.querySelector('.pupo-area').value);
+    var nombre, N;
+    if(id === 'otro'){
+      nombre = f.querySelector('.pupo-otro').value.trim() || 'Otro cultivo';
+      N = parseFloat(f.querySelector('.pupo-otro-n').value) || 0;
+    } else {
+      nombre = cultivoPupo(id).nombre; N = cultivoPupo(id).N;
+    }
+    return {id: id, nombre: nombre, ha: ha > 0 ? ha : 0, N: N};
+  });
+}
+
+document.getElementById('btnAgregarCultivo').addEventListener('click', function(){
+  agregarCultivo().querySelector('select').focus();
+});
+listaCultivos.addEventListener('input', actualizarCultivos);
+listaCultivos.addEventListener('change', actualizarCultivos);
+listaCultivos.addEventListener('click', function(e){
+  var b = e.target.closest('.btn-quitar-cultivo');
+  if(b){ b.closest('.fila-cultivo').remove(); actualizarCultivos(); }
+});
+agregarCultivo();
+
 prepararPlanos();
 actualizarBloqueSeparacion();
 calculateAll();
