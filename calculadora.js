@@ -169,6 +169,8 @@ function renderSteps(){
   document.getElementById('btnPrev').disabled = (idx===0);
   document.getElementById('btnNext').textContent = (idx===vis.length-1) ? 'Finalizar ✓' : (currentStepId === INICIO ? 'Comenzar →' : 'Siguiente →');
   document.getElementById('btnNext').disabled = false;
+  // En la pantalla de inicio no se muestran las etapas ni la línea de pasos
+  document.querySelector('.flow-nav').hidden = (currentStepId === INICIO);
   var inicio = document.getElementById('faseInicio');
   inicio.classList.toggle('current', currentStepId === INICIO);
   if(currentStepId === INICIO){ inicio.setAttribute('aria-current','step'); } else { inicio.removeAttribute('aria-current'); }
