@@ -140,7 +140,9 @@ function abrirResumen(){
 function escenario(){ return document.getElementById('escCS').checked ? 'CS' : 'SS'; }
 
 // --- Navegación por pasos a pantalla completa ---
-var ALL_STEPS = ['sec-escenario','sec-poblacion','sec-caudal','sec-recepcion','sec-biodigestor','sec-biol','sec-destino','sec-lechos','sec-marquesina','sec-compost'];
+// La información de la granja es la pantalla de inicio: va primero pero no lleva número de paso
+var INICIO = 'sec-poblacion';
+var ALL_STEPS = ['sec-poblacion','sec-escenario','sec-caudal','sec-recepcion','sec-biodigestor','sec-biol','sec-destino','sec-lechos','sec-marquesina','sec-compost'];
 var currentStepId = ALL_STEPS[0];
 
 function visibleSteps(){
@@ -154,22 +156,29 @@ function renderSteps(){
     document.getElementById(id).classList.toggle('active', id===currentStepId);
   });
   var idx = vis.indexOf(currentStepId);
+  var numerados = vis.filter(function(id){ return id !== INICIO; }); // pasos con número (sin la pantalla de inicio)
+  var pasoActual = numerados.indexOf(currentStepId);                  // -1 en la pantalla de inicio
   // Insignias "Paso N" según los pasos visibles (en SS la marquesina se oculta)
-  vis.forEach(function(id, k){
+  numerados.forEach(function(id, k){
     var badge = document.querySelector('#'+id+' .paso-badge');
     if(badge){ badge.textContent = 'Paso '+(k+1); }
   });
-  document.getElementById('stepCounter').textContent = 'Paso '+(idx+1)+' de '+vis.length;
+  document.getElementById('stepCounter').textContent = (currentStepId === INICIO)
+    ? 'Información de tu granja'
+    : 'Paso '+(pasoActual+1)+' de '+numerados.length;
   document.getElementById('btnPrev').disabled = (idx===0);
-  document.getElementById('btnNext').textContent = (idx===vis.length-1) ? 'Finalizar ✓' : 'Siguiente →';
+  document.getElementById('btnNext').textContent = (idx===vis.length-1) ? 'Finalizar ✓' : (currentStepId === INICIO ? 'Comenzar →' : 'Siguiente →');
   document.getElementById('btnNext').disabled = false;
+  var inicio = document.getElementById('faseInicio');
+  inicio.classList.toggle('current', currentStepId === INICIO);
+  if(currentStepId === INICIO){ inicio.setAttribute('aria-current','step'); } else { inicio.removeAttribute('aria-current'); }
   document.querySelectorAll('.flow-dot').forEach(function(dot){
     var id = dot.getAttribute('data-step');
-    var pos = vis.indexOf(id);
+    var pos = numerados.indexOf(id);
     dot.parentElement.style.display = (pos!==-1) ? '' : 'none';
     dot.querySelector('.num').textContent = pos + 1; // renumera si se oculta la marquesina
     dot.classList.toggle('current', id===currentStepId);
-    dot.classList.toggle('done', pos!==-1 && pos < idx);
+    dot.classList.toggle('done', pos!==-1 && pos < pasoActual);
     if(id===currentStepId){ dot.setAttribute('aria-current','step'); } else { dot.removeAttribute('aria-current'); }
   });
   var actual = document.querySelector('.flow-dot.current');

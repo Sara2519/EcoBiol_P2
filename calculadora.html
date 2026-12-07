@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=18">
+<link rel="stylesheet" href="estilos.css?v=19">
 </head>
 <body class="pagina-calc">
 
@@ -23,10 +23,10 @@
 
     <!-- Etapas del sistema -->
     <div class="fases">
-      <div class="fase general">
+      <button type="button" class="fase general fase--inicio" id="faseInicio" onclick="goToStep('sec-poblacion')">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3" rx="1"/><path d="M8 10l1.2 1.2L11.5 9M8 15l1.2 1.2 2.3-2.2M13.5 10.5H16M13.5 15.5H16"/></svg>
         <span>Información de tu granja</span>
-      </div>
+      </button>
       <div class="fase liquida">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z"/></svg>
         <span>Tratamiento de la fracción líquida</span>
@@ -40,8 +40,7 @@
     <!-- Línea de pasos -->
     <ol class="stepper">
       <li><button type="button" class="flow-dot general" data-step="sec-escenario" onclick="goToStep('sec-escenario')"><span class="num">1</span><span class="lbl">Escenario</span></button></li>
-      <li><button type="button" class="flow-dot general" data-step="sec-poblacion" onclick="goToStep('sec-poblacion')"><span class="num">2</span><span class="lbl">Datos de la granja</span></button></li>
-      <li><button type="button" class="flow-dot general" data-step="sec-caudal" onclick="goToStep('sec-caudal')"><span class="num">3</span><span class="lbl">Caudal</span></button></li>
+      <li><button type="button" class="flow-dot general" data-step="sec-caudal" onclick="goToStep('sec-caudal')"><span class="num">2</span><span class="lbl">Caudal</span></button></li>
       <li><button type="button" class="flow-dot liquida" data-step="sec-recepcion" onclick="goToStep('sec-recepcion')"><span class="num">4</span><span class="lbl">Tanque de recepción</span></button></li>
       <li><button type="button" class="flow-dot liquida" data-step="sec-biodigestor" onclick="goToStep('sec-biodigestor')"><span class="num">5</span><span class="lbl">Biodigestor</span></button></li>
       <li><button type="button" class="flow-dot liquida" data-step="sec-biol" onclick="goToStep('sec-biol')"><span class="num">6</span><span class="lbl">Tanque de biol</span></button></li>
@@ -126,12 +125,9 @@
   <!-- 2. POBLACIÓN -->
   <section class="step paso" id="sec-poblacion">
 
-    <div class="paso-encabezado">
-      <span class="paso-badge">Paso 2</span>
-      <div>
-        <h2>Datos iniciales de tu granja</h2>
-        <p class="sub">Registra el nombre de tu granja, los cultivos donde se aplicaría la porcinaza y la población de animales.</p>
-      </div>
+    <div class="inicio-encabezado">
+      <h2>Datos iniciales de tu granja</h2>
+      <p class="sub">Registra el nombre de tu granja, los cultivos donde se aplicaría la porcinaza y la población de animales. Con esta información empiezas el dimensionamiento.</p>
     </div>
 
     <div class="campo-granja">
@@ -1116,6 +1112,6 @@
 </footer>
 
 
-<script src="calculadora.js?v=18"></script>
+<script src="calculadora.js?v=19"></script>
 </body>
 </html>

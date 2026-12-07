@@ -76,6 +76,16 @@ header.top p{
 }
 .fase svg{width:38px;height:38px;flex:0 0 auto;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
 .fase.general{background:var(--green-light);}
+/* "Información de tu granja" funciona como botón de la pantalla de inicio */
+button.fase{border:none;color:var(--text);cursor:pointer;width:100%;transition:box-shadow .15s, background .15s;}
+button.fase:hover{background:#E6ECDC;}
+button.fase.current{box-shadow:inset 0 0 0 3px var(--verde-claro);background:#E6ECDC;}
+button.fase:focus-visible{outline:3px solid var(--green);outline-offset:3px;}
+
+/* Pantalla de inicio: encabezado centrado, sin número de paso */
+.inicio-encabezado{text-align:center;max-width:900px;margin:0 auto;}
+.inicio-encabezado h2{margin-bottom:10px;}
+.inicio-encabezado .sub{margin:0 auto;max-width:40em;}
 .fase.general svg{stroke:var(--green);}
 .fase.liquida{background:var(--teal-light);}
 .fase.liquida svg{fill:#5AA6D6;stroke:#2F7DB3;}
