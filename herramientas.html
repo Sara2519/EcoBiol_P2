@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECOBIOL y PUPO — Selecciona la herramienta</title>
+<meta name="description" content="Elige entre ECOBIOL, para dimensionar el tratamiento de porcinaza, y PUPO, para el plan de uso de la porcinaza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Lato:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css?v=24">
+</head>
+<body class="pagina-portada">
+
+  <a class="seleccion__volver" href="index.html"><span aria-hidden="true">←</span> Volver al inicio</a>
+
+  <main class="seleccion">
+
+    <h1 class="seleccion__titulo">Selecciona la herramienta que deseas usar:</h1>
+
+    <div class="herramientas">
+
+      <!-- ECOBIOL: por ahora lleva a la calculadora actual -->
+      <a class="herramienta" href="calculadora.html">
+        <img src="logo-ecobiol.png" alt="Logo de ECOBIOL">
+        <p>Selecciona EcoBiol si deseas dimensionar las unidades de tratamiento y las áreas de aspersión.</p>
+        <span class="herramienta__ir">Usar ECOBIOL <span aria-hidden="true">→</span></span>
+      </a>
+
+      <!-- PUPO: cambiar href="#" por la página del plan de uso cuando esté lista y quitar la clase herramienta--pronto -->
+      <a class="herramienta herramienta--pronto" href="#" aria-disabled="true" onclick="return false;">
+        <img src="logo-pupo.png" alt="Logo de PUPO">
+        <p>Selecciona PUPO para conocer solo los resultados del plan de fertilización.</p>
+        <span class="herramienta__ir">Próximamente</span>
+      </a>
+
+    </div>
+
+  </main>
+
+</body>
+</html>
