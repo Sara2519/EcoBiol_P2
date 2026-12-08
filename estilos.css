@@ -393,6 +393,23 @@ body.pagina-portada{
 }
 @media (prefers-reduced-motion:reduce){ .portada__boton{transition:none;} }
 
+/* Botón al final de "Información de tu granja" */
+.inicio-continuar{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  margin:clamp(36px,5vw,64px) auto 0;padding:clamp(20px,3vw,32px);
+  max-width:1160px;border-radius:12px;background:var(--green-light);text-align:center;
+}
+.inicio-continuar p{margin:0;font-size:clamp(16px,1.5vw,20px);font-weight:700;color:var(--green);}
+.btn-continuar{
+  padding:16px 36px;border:none;border-radius:999px;cursor:pointer;
+  background:linear-gradient(90deg,var(--verde-oscuro),var(--verde-claro));
+  color:#fff;font-family:var(--f-titulo);font-size:clamp(17px,1.7vw,22px);font-weight:700;
+  transition:transform .15s, box-shadow .15s;
+}
+.btn-continuar:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(67,99,46,.3);}
+.btn-continuar:focus-visible{outline:3px solid var(--green);outline-offset:4px;}
+@media (max-width:600px){ .btn-continuar{width:100%;padding:14px 20px;} }
+
 /* ================= Decisión ECOBIOL / PUPO (dentro de la calculadora) ================= */
 .herramientas{
   display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,6vw,7rem);
