@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=24">
+<link rel="stylesheet" href="estilos.css?v=26">
 </head>
 <body class="pagina-calc">
 
@@ -53,6 +53,26 @@
 </nav>
 
 <div class="wrap">
+
+  <!-- DECISIÓN: ECOBIOL o PUPO (después de la información de la granja, sin número de paso) -->
+  <section class="step paso" id="sec-herramienta">
+    <div class="inicio-encabezado">
+      <h2>Selecciona la herramienta que deseas usar:</h2>
+    </div>
+    <div class="herramientas">
+      <button type="button" class="herramienta" onclick="elegirHerramienta('ecobiol')">
+        <img src="logo-ecobiol.png" alt="">
+        <p>Selecciona EcoBiol si deseas dimensionar las unidades de tratamiento y las áreas de aspersión.</p>
+        <span class="herramienta__ir">Usar ECOBIOL <span aria-hidden="true">→</span></span>
+      </button>
+      <!-- PUPO: cuando esté listo, quitar disabled y la clase herramienta--pronto -->
+      <button type="button" class="herramienta herramienta--pronto" disabled>
+        <img src="logo-pupo.png" alt="">
+        <p>Selecciona PUPO para conocer solo los resultados del plan de fertilización.</p>
+        <span class="herramienta__ir">Próximamente</span>
+      </button>
+    </div>
+  </section>
 
   <!-- 1. ESCENARIO -->
   <section class="step paso" id="sec-escenario">
@@ -1112,6 +1132,6 @@
 </footer>
 
 
-<script src="calculadora.js?v=24"></script>
+<script src="calculadora.js?v=26"></script>
 </body>
 </html>

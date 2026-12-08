@@ -142,7 +142,10 @@ function escenario(){ return document.getElementById('escCS').checked ? 'CS' : '
 // --- Navegación por pasos a pantalla completa ---
 // La información de la granja es la pantalla de inicio: va primero pero no lleva número de paso
 var INICIO = 'sec-poblacion';
-var ALL_STEPS = ['sec-poblacion','sec-escenario','sec-caudal','sec-recepcion','sec-biodigestor','sec-biol','sec-destino','sec-lechos','sec-marquesina','sec-compost'];
+var DECISION = 'sec-herramienta';             // elegir ECOBIOL o PUPO, después de la información de la granja
+var SIN_NUMERO = [INICIO, DECISION];          // pantallas previas, sin número de paso ni línea de pasos
+var herramienta = null;                       // 'ecobiol' | 'pupo'
+var ALL_STEPS = ['sec-poblacion','sec-herramienta','sec-escenario','sec-caudal','sec-recepcion','sec-biodigestor','sec-biol','sec-destino','sec-lechos','sec-marquesina','sec-compost'];
 var currentStepId = ALL_STEPS[0];
 
 function visibleSteps(){
@@ -156,21 +159,28 @@ function renderSteps(){
     document.getElementById(id).classList.toggle('active', id===currentStepId);
   });
   var idx = vis.indexOf(currentStepId);
-  var numerados = vis.filter(function(id){ return id !== INICIO; }); // pasos con número (sin la pantalla de inicio)
-  var pasoActual = numerados.indexOf(currentStepId);                  // -1 en la pantalla de inicio
+  var numerados = vis.filter(function(id){ return SIN_NUMERO.indexOf(id) === -1; }); // pasos con número
+  var pasoActual = numerados.indexOf(currentStepId);                                 // -1 en inicio y decisión
+  var sinNumero = SIN_NUMERO.indexOf(currentStepId) !== -1;
   // Insignias "Paso N" según los pasos visibles (en SS la marquesina se oculta)
   numerados.forEach(function(id, k){
     var badge = document.querySelector('#'+id+' .paso-badge');
     if(badge){ badge.textContent = 'Paso '+(k+1); }
   });
-  document.getElementById('stepCounter').textContent = (currentStepId === INICIO)
-    ? 'Información de tu granja'
+  document.getElementById('stepCounter').textContent =
+      currentStepId === INICIO   ? 'Información de tu granja'
+    : currentStepId === DECISION ? 'Elige la herramienta'
     : 'Paso '+(pasoActual+1)+' de '+numerados.length;
   document.getElementById('btnPrev').disabled = (idx===0);
-  document.getElementById('btnNext').textContent = (idx===vis.length-1) ? 'Finalizar ✓' : (currentStepId === INICIO ? 'Comenzar →' : 'Siguiente →');
-  document.getElementById('btnNext').disabled = false;
-  // En la pantalla de inicio no se muestran las etapas ni la línea de pasos
-  document.querySelector('.flow-nav').hidden = (currentStepId === INICIO);
+  var btnNext = document.getElementById('btnNext');
+  if(currentStepId === DECISION){
+    btnNext.textContent = 'Elige una herramienta'; btnNext.disabled = true;   // se avanza pulsando ECOBIOL o PUPO
+  } else {
+    btnNext.textContent = (idx===vis.length-1) ? 'Finalizar ✓' : (currentStepId === INICIO ? 'Continuar →' : 'Siguiente →');
+    btnNext.disabled = false;
+  }
+  // En inicio y en la decisión no se muestran las etapas ni la línea de pasos
+  document.querySelector('.flow-nav').hidden = sinNumero;
   var inicio = document.getElementById('faseInicio');
   inicio.classList.toggle('current', currentStepId === INICIO);
   if(currentStepId === INICIO){ inicio.setAttribute('aria-current','step'); } else { inicio.removeAttribute('aria-current'); }
@@ -193,6 +203,11 @@ function renderSteps(){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 function goToStep(id){ currentStepId = id; renderSteps(); }
+function elegirHerramienta(h){
+  herramienta = h;
+  if(h === 'ecobiol'){ goToStep('sec-escenario'); }
+  // 'pupo': pendiente — aquí se enviará a los pasos del plan de uso de la porcinaza
+}
 function nextStep(){
   var vis = visibleSteps(), idx = vis.indexOf(currentStepId);
   if(idx < vis.length-1){ currentStepId = vis[idx+1]; renderSteps(); }
